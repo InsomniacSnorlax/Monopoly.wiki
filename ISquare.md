@@ -79,7 +79,7 @@ public void Landed()
 }
 ```
 ## OwnableLand
-###About
+### About
 This is the base class with the ISquare implement used for ISquare that can be purchased by the player.
 
 | Properties| Type | --- |
@@ -112,8 +112,45 @@ public void Landed()
 }
 ```
 
-## Property
+### Property
+Rent based on how many houses the property has
+```cs
+public int Houses { get; set; }
+public int Rent1 { get; }
+public int Rent2 { get; }
+public int Rent3 { get; }
+public int Rent4 { get; }
+public int Rent5 { get; }
+```
+| Methods | |
+| --- | --- |
+| SellHouse | It checks if the property has 5 houses which counts as a Hotel. Removes either hotels or houses and returns them to the Bank |
+| BuyHouses| It checks if the property has 4 houses which it can buy a Hotel. Adds either hotel or houses and takes them back to the Bank |
+### Railroad
+Calculate the rent based on how many properties of the type Rail the Owner has.
 
-## Railroad
+```cs
+int Rent2;
+int Rent3;
+int Rent4;
 
-## Utility
+public override int GetRent()
+{
+    int Ammount = Owner.OwnedProperties.FindAll(e => e.Type == Type).Count;
+    int Rent = this.Rent;
+
+    if (Rent == 2) Rent = Rent2;
+    if (Rent == 3) Rent = Rent3;
+    if (Rent == 4) Rent = Rent4;
+
+    return Rent;
+}
+```
+### Utility
+Calculate the rent based on how many properties of the type Utility the Owner has.
+```cs
+int Rent1;
+int Rent2;
+
+public override int GetRent() => Owner.OwnedProperties.FindAll(e => e.Type == Type).Count == 2 ? Rent2 : Rent1;
+```
