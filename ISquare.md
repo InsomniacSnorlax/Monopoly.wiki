@@ -1,4 +1,4 @@
-## Description
+### Description
 The backbone of the Squares that the players can land on, triggering the effects dependant on the square.
 ```cs
 public interface ISquare
@@ -125,7 +125,7 @@ public int Rent5 { get; }
 | Methods | |
 | --- | --- |
 | SellHouse | It checks if the property has 5 houses which counts as a Hotel. Removes either hotels or houses and returns them to the Bank |
-| BuyHouses| It checks if the property has 4 houses which it can buy a Hotel. Adds either hotel or houses and takes them back to the Bank |
+| BuyHouse | It checks if the property has 4 houses which it can buy a Hotel. Adds either hotel or houses and takes them back to the Bank |
 ### Railroad
 Calculate the rent based on how many properties of the type Rail the Owner has.
 
