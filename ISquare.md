@@ -30,6 +30,7 @@ public enum SquareType
 ## SquareFactory
 Using the factory pattern, the SquareFactory can choose which ISquare to return based on the parameters set. In this case, the parameters come from the Properties.csv file column for type.
 # Squares
+Below are the squares currently implemented into the Monopoly project. With the ISquare interface, many custom properties can be added in the future.
 
 ## Cards
 Cards take in Type for Community or Chance and activates the CommandPickCard 
