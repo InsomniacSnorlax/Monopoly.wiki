@@ -1,5 +1,3 @@
-# Player
-
 ### Description
 Player is a base class that contains the necessary to play Monopoly with the ability to sell houses and mortgage automatically when the Player's money is below zero 
 
