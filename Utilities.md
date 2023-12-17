@@ -1,5 +1,3 @@
-# Utilities
-
 ### Description
 Utilities is a helper class that stores repeatable and generic code
 
