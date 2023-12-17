@@ -1,5 +1,5 @@
 ## About
-This wiki serves as documentation for the entire project, detailing what each variable and method does as you can only do so much with code comments until you obstruct the code with gree.
+This wiki serves as documentation for the entire project, detailing what each variable and method does as you can only do so much with code comments until you obstruct the code with green.
 
 ## What design patterns were used
 
