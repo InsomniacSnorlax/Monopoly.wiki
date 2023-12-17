@@ -29,11 +29,21 @@ public enum SquareType
 
 ## SquareFactory
 Using the factory pattern, the SquareFactory can choose which ISquare to return based on the parameters set. In this case, the parameters come from the Properties.csv file column for type.
+
+```cs
+switch (parameter[1])
+{
+    case "Property":
+        square = new Property(parameter);
+        break;
+     ....
+}
+```
 # Squares
 Below are the squares currently implemented into the Monopoly project. With the ISquare interface, many custom properties can be added in the future.
 
 ## Cards
-Cards take in Type for Community or Chance and activates the CommandPickCard 
+Cards take in Type for Community or Chance and activate the CommandPickCard 
 
 ```cs
 public SquareType Type { get; }
@@ -69,6 +79,38 @@ public void Landed()
 }
 ```
 ## OwnableLand
+###About
+This is the base class with the ISquare implement used for ISquare that can be purchased by the player.
+
+| Properties| Type | --- |
+| --- | --- | --- |
+| Cost | int| Cost of purchase of the property |
+| Color| string | Used to group properties for bonuses |
+| Rent| int | The base rent a player will need to pay the Owner when landing on this Square |
+| Mortgage| int | The amount the player received when mortgaging a property as well as 10% increase of this when unmortgaging |
+| IsMortgaged| bool | If true, the property can not generate rent when other players land on it |
+| Owner| Player | The current player that owns the property |
+
+| Methods | |
+| --- | --- |
+| BuyProperty| Assigns the new owner as well as removing Cost from the Player's money |
+| SellProperty | Deassigned the owner and gives half the Cost to the Player's money |
+| Mortgaged | Flags IsMortgage and gives the Mortgage cost to the Player's money |
+| UnMortgage | Sets IsMortgage to false and takes 110% of the Mortgage from the Player's money |
+| PayRent | Takes money from target player and gives it to the owner |
+| GetRent | A virtual method to calculate the rent |
+| Landed | Checks if the property is owned, if the player isn't the owner and if the property IsMortgaged = false to charge rent |
+```cs
+public void Landed()
+{
+    Player currentPlayer = Board.Instance.CurrentPlayer;
+
+    if (Owner != null && currentPlayer != Owner && !IsMortgaged)
+    {
+        CommandInvoker.Instance += new CommandRent(this, currentPlayer);
+    }
+}
+```
 
 ## Property
 
