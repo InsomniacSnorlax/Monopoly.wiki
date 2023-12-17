@@ -1,5 +1,5 @@
 ### Description
-The backbone of the Squares that the players can land on, triggering the effects dependant on the square.
+The backbone of the Squares that the players can land on, triggering the effects dependent on the square.
 ```cs
 public interface ISquare
 {
@@ -113,7 +113,7 @@ public void Landed()
 ```
 
 ### Property
-Rent based on how many houses the property has
+Rent is based on how many houses the property has
 ```cs
 public int Houses { get; set; }
 public int Rent1 { get; }
